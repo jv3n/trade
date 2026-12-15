@@ -67,7 +67,7 @@ jobs:
       # rebuilds the configuration on each run. `problems=warn` : a plugin that isn't compatible
       # (detekt, kover, git-properties…) costs the cache, not the build (#398).
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v6.4.1
+        uses: gradle/actions/setup-gradle@v6.5.0
         with:
           cache-read-only: ${{ github.ref != 'refs/heads/master' }}
           cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
@@ -87,7 +87,7 @@ jobs:
       # failure and confuse the CI summary.
       - name: Upload Detekt SARIF to Code Scanning
         if: always() && hashFiles('projects/backend/build/reports/detekt/merged.sarif') != ''
-        uses: github/codeql-action/upload-sarif@v4.39.5
+        uses: github/codeql-action/upload-sarif@v4.39.6
         with:
           sarif_file: projects/backend/build/reports/detekt/merged.sarif
           category: detekt
